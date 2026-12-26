@@ -1,0 +1,13 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fL -o essentials.jar https://github.com/EssentialsX/Essentials/releases/download/2.22.0/EssentialsX-2.22.0.jar
+      - run: python3 patch.py essentials.jar Asik.jar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Asik
+          path: Asik.jar
